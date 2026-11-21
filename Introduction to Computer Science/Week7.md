@@ -2,7 +2,7 @@
 
 By Deng Yufan.
 
-## 1.  Bezier Curves and Surfaces
+## 1. Bezier Curves and Surfaces
 
 ### a.
 
