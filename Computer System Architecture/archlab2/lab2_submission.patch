@@ -1,0 +1,838 @@
+diff --git a/src/processorregistry.cpp b/src/processorregistry.cpp
+index b39d1b4..68ce8a6 100644
+--- a/src/processorregistry.cpp
++++ b/src/processorregistry.cpp
+@@ -10,8 +10,8 @@
+ #include "processors/RISC-V/rvss/rvss.h"
+ 
+ //--------------- TODO: Add back in lab 2 to test your own implementations -------------
+-// #include "processors/RISC-V/rv5s_eb/rv5s_eb.h"
+-// #include "processors/RISC-V/rv5s_hz/rv5s_hz.h"
++#include "processors/RISC-V/rv5s_eb/rv5s_eb.h"
++#include "processors/RISC-V/rv5s_hz/rv5s_hz.h"
+ 
+ namespace Ripes {
+ 
+@@ -166,38 +166,38 @@ ProcessorRegistry::ProcessorRegistry() {
+       defRegVals));
+ 
+ //--------------- TODO: Add back in lab 2 to test your own implementations -------------
+-//   // RISC-V 5-stage with hazard detection
+-//   layouts = {{"Standard",
+-//               ":/layouts/RISC-V/rv5s_hz/rv5s_hz_standard_layout.json",
+-//               {{{0, 0}, QPointF{0.08, 0}},
+-//                {{0, 1}, QPointF{0.3, 0}},
+-//                {{0, 2}, QPointF{0.54, 0}},
+-//                {{0, 3}, QPointF{0.73, 0}},
+-//                {{0, 4}, QPointF{0.88, 0}}}},
+-//              };
+-//   addProcessor(ProcInfo<vsrtl::core::RV5S_HZ<uint32_t>>(
+-//         ProcessorID::RV32_5S_HZ, "5-stage processor with hazard detection",
+-//         rv5s_hz_desc, layouts, defRegVals));
+-//   addProcessor(ProcInfo<vsrtl::core::RV5S_HZ<uint64_t>>(
+-//         ProcessorID::RV64_5S_HZ, "5-stage processor with hazard detection",
+-//         rv5s_hz_desc, layouts, defRegVals));
+-
+-//   // RISC-V 5-stage with optimization of resolving branchs earlier
+-//   layouts = {{"Standard",
+-//               ":/layouts/RISC-V/rv5s_eb/rv5s_eb_standard_layout.json",
+-//               {{{0, 0}, QPointF{0.08, 0}},
+-//                {{0, 1}, QPointF{0.29, 0}},
+-//                {{0, 2}, QPointF{0.55, 0}},
+-//                {{0, 3}, QPointF{0.75, 0}},
+-//                {{0, 4}, QPointF{0.87, 0}}}},
+-//              };
+-//   defRegVals = {{2, 0x7ffffff0}, {3, 0x10000000}};
+-//   addProcessor(ProcInfo<vsrtl::core::RV5S_EB<uint32_t>>(
+-//       ProcessorID::RV32_5S_EB, "5-stage processor with early branch resolving",
+-//       rv5s_eb_desc, layouts, defRegVals));
+-//   addProcessor(ProcInfo<vsrtl::core::RV5S_EB<uint64_t>>(
+-//       ProcessorID::RV64_5S_EB, "5-stage processor with early branch resolving",
+-//       rv5s_eb_desc, layouts, defRegVals));
++  // RISC-V 5-stage with hazard detection
++  layouts = {{"Standard",
++              ":/layouts/RISC-V/rv5s_hz/rv5s_hz_standard_layout.json",
++              {{{0, 0}, QPointF{0.08, 0}},
++               {{0, 1}, QPointF{0.3, 0}},
++               {{0, 2}, QPointF{0.54, 0}},
++               {{0, 3}, QPointF{0.73, 0}},
++               {{0, 4}, QPointF{0.88, 0}}}},
++             };
++  addProcessor(ProcInfo<vsrtl::core::RV5S_HZ<uint32_t>>(
++        ProcessorID::RV32_5S_HZ, "5-stage processor with hazard detection",
++        rv5s_hz_desc, layouts, defRegVals));
++  addProcessor(ProcInfo<vsrtl::core::RV5S_HZ<uint64_t>>(
++        ProcessorID::RV64_5S_HZ, "5-stage processor with hazard detection",
++        rv5s_hz_desc, layouts, defRegVals));
++
++  // RISC-V 5-stage with optimization of resolving branchs earlier
++  layouts = {{"Standard",
++              ":/layouts/RISC-V/rv5s_eb/rv5s_eb_standard_layout.json",
++              {{{0, 0}, QPointF{0.08, 0}},
++               {{0, 1}, QPointF{0.29, 0}},
++               {{0, 2}, QPointF{0.55, 0}},
++               {{0, 3}, QPointF{0.75, 0}},
++               {{0, 4}, QPointF{0.87, 0}}}},
++             };
++  defRegVals = {{2, 0x7ffffff0}, {3, 0x10000000}};
++  addProcessor(ProcInfo<vsrtl::core::RV5S_EB<uint32_t>>(
++      ProcessorID::RV32_5S_EB, "5-stage processor with early branch resolving",
++      rv5s_eb_desc, layouts, defRegVals));
++  addProcessor(ProcInfo<vsrtl::core::RV5S_EB<uint64_t>>(
++      ProcessorID::RV64_5S_EB, "5-stage processor with early branch resolving",
++      rv5s_eb_desc, layouts, defRegVals));
+ 
+   // RISC-V 6-stage dual issue
+   layouts = {{"Extended",
+diff --git a/src/processorregistry.h b/src/processorregistry.h
+index 4188062..539058c 100644
+--- a/src/processorregistry.h
++++ b/src/processorregistry.h
+@@ -27,8 +27,9 @@ enum ProcessorID {
+   RV32_5S_NO_FW,
+   RV32_5S,
+   // Lab 2: TODO: Uncomment once you have implemented the hazard detection and early branch resolution
+-  // RV32_5S_HZ,
+-  // RV32_5S_EB,
++  RV32_5S_HZ,
++  RV32_5S_EB,
++
+   RV32_6S_DUAL,
+   RV64_SS,
+   RV64_5S_NO_FW_HZ,
+@@ -36,8 +37,9 @@ enum ProcessorID {
+   RV64_5S_NO_FW,
+   RV64_5S,
+   // Lab 2: TODO: Uncomment once you have implemented the hazard detection and early branch resolution
+-  // RV64_5S_HZ,
+-  // RV64_5S_EB,
++  RV64_5S_HZ,
++  RV64_5S_EB,
++  
+   RV64_6S_DUAL,
+   NUM_PROCESSORS
+ };
+diff --git a/src/processors/CMakeLists.txt b/src/processors/CMakeLists.txt
+index 5c97164..d1d6012 100644
+--- a/src/processors/CMakeLists.txt
++++ b/src/processors/CMakeLists.txt
+@@ -61,5 +61,5 @@ create_vsrtl_processor(RISC-V rv5s_no_fw)
+ create_vsrtl_processor(RISC-V rv6s_dual)
+ 
+ #--------------- TODO: Add back in lab 2 to test your own implementations -------------
+-# create_vsrtl_processor(RISC-V rv5s_eb)
+-# create_vsrtl_processor(RISC-V rv5s_hz)
++create_vsrtl_processor(RISC-V rv5s_eb)
++create_vsrtl_processor(RISC-V rv5s_hz)
+diff --git a/src/processors/RISC-V/rv5s_eb/rv5s_eb.h b/src/processors/RISC-V/rv5s_eb/rv5s_eb.h
+index bcf6bb2..0d13c62 100644
+--- a/src/processors/RISC-V/rv5s_eb/rv5s_eb.h
++++ b/src/processors/RISC-V/rv5s_eb/rv5s_eb.h
+@@ -65,14 +65,27 @@ public:
+     4 >> pc_inc->get(PcInc::INC4);
+     uncompress->Pc_Inc >> pc_inc->select;
+ 
+-    //--------------- TODO: implement earlier branch resolving ----------
+-    // Hint: you need to adjust clearing logic here for earlier branch resolving
+-    controlflow_or->out >> pc_src->select;
+-
+-    controlflow_or->out >> *efsc_or->in[0];
++    //-----------------------------------------------------------------------
++    // Early branch resolving:
++    // The branch decision is taken in the ID stage, hence the PC source is
++    // selected by the ID stage branch/jump signal. The signal is qualified
++    // with the front-end enable of the hazard unit: whenever the front-end is
++    // held back (load-use hazard, memory/ALU stall or ecall drain), the
++    // operands of the branch are not (yet) valid and the PC must not be
++    // redirected.
++    pc_ctrl_and->out >> pc_src->select;
++
++    // Clear the instruction fetched after a taken branch/jump. The branch
++    // instruction itself has already been latched into the ID/EX register at
++    // the end of this cycle, so only IF/ID is flushed (1 cycle penalty).
++    pc_ctrl_and->out >> *efsc_or->in[0];
+     ecallChecker->syscallExit >> *efsc_or->in[1];
+ 
+-    efsc_or->out >> *efschz_or->in[0];
++    // The ID/EX register is only cleared when the pipeline is flushed due to a
++    // syscall exit, or when the instruction in the ID stage has to be held back
++    // due to a load-use hazard. A taken branch no longer clears ID/EX, as the
++    // instruction therein is older than the branch.
++    ecallChecker->syscallExit >> *efschz_or->in[0];
+     hzunit->hazardIDEXClear >> *efschz_or->in[1];
+ 
+     // -----------------------------------------------------------------------
+@@ -108,23 +121,37 @@ public:
+ 
+     registerFile->setMemory(m_regMem);
+ 
+-    //--------------- TODO: implement earlier branch resolving ----------
+-    // Branch
+-    // Hint: you need to change this whole logic for earlier branch resolving
+-    // Hint: you may use reg1/reg2_br_fw_src here for controlflow logic
+-    idex_reg->br_op_out >> branch->comp_op;
+-    reg1_fw_src->out >> branch->op1;
+-    reg2_fw_src->out >> branch->op2;
++    //-----------------------------------------------------------------------
++    // Early branch resolving:
++    // The branch comparison and the branch target address are now generated in
++    // the ID stage. The operands are read from the register file (or from one
++    // of the forwarding paths, see reg1/reg2_br_fw_src below).
++    control->comp_ctrl >> branch->comp_op;
++    reg1_br_fw_src->out >> branch->op1;
++    reg2_br_fw_src->out >> branch->op2;
+ 
+     branch->res >> *br_and->in[0];
+-    idex_reg->do_br_out >> *br_and->in[1];
++    control->do_branch >> *br_and->in[1];
+     br_and->out >> *controlflow_or->in[0];
+-    idex_reg->do_jmp_out >> *controlflow_or->in[1];
++    control->do_jump >> *controlflow_or->in[1];
++
++    // Qualify the branch/jump decision with the front-end enable, such that a
++    // branch whose operands are still in flight cannot redirect the PC.
++    controlflow_or->out >> *pc_ctrl_and->in[0];
++    hzunit->hazardFEEnable >> *pc_ctrl_and->in[1];
++
++    // Branch target address generation (ID stage):
++    //   JAL  -> PC + imm
++    //   JALR -> rs1 + imm
++    //   Bxx  -> PC + imm
++    ifid_reg->pc_out >> pc_br->pc_reg;
++    reg1_br_fw_src->out >> pc_br->r1_reg;
++    immediate->imm >> pc_br->imm;
++    decode->opcode >> pc_br->opcode;
+ 
+     // Hint: Here is the pc update logic
+-    // Hint: you may use pc_br of type BranchDst here
+     pc_4->out >> pc_src->get(PcSrc::PC4);
+-    alu->res >> pc_src->get(PcSrc::ALU);
++    pc_br->res >> pc_src->get(PcSrc::ALU);
+ 
+     // -----------------------------------------------------------------------
+     // ALU
+@@ -140,9 +167,34 @@ public:
+     reg_wr_src->out >> reg2_fw_src->get(ForwardingSrc::WbStage);
+     funit->alu_reg2_forwarding_ctrl >> reg2_fw_src->select;
+ 
+-    //--------------- TODO: implement earlier branch resolving ----------
+-    // Forwarding multiplexers for destination ID
+-    // Hint: about reg1/reg2_br_fw_src and funit
++    //-----------------------------------------------------------------------
++    // Early branch resolving:
++    // Forwarding multiplexers for the ID stage branch unit. The value of a
++    // register read in the ID stage may come from four different sources; the
++    // one closest to the ID stage (and thus most recent) takes precedence:
++    //   EX  : result of the ALU of the instruction currently in the EX stage
++    //   MEM : writeback value of the instruction currently in the MEM stage
++    //   WB  : writeback value of the instruction currently in the WB stage
++    //   ID  : the value read from the register file
++    registerFile->r1_out >> reg1_br_fw_src->get(ForwardingEBSrc::IdStage);
++    alu->res >> reg1_br_fw_src->get(ForwardingEBSrc::ExStage);
++    mem_wr_src->out >> reg1_br_fw_src->get(ForwardingEBSrc::MemStage);
++    reg_wr_src->out >> reg1_br_fw_src->get(ForwardingEBSrc::WbStage);
++    funit->br_reg1_forwarding_ctrl >> reg1_br_fw_src->select;
++
++    registerFile->r2_out >> reg2_br_fw_src->get(ForwardingEBSrc::IdStage);
++    alu->res >> reg2_br_fw_src->get(ForwardingEBSrc::ExStage);
++    mem_wr_src->out >> reg2_br_fw_src->get(ForwardingEBSrc::MemStage);
++    reg_wr_src->out >> reg2_br_fw_src->get(ForwardingEBSrc::WbStage);
++    funit->br_reg2_forwarding_ctrl >> reg2_br_fw_src->select;
++
++    // Writeback value of the instruction in the MEM stage. Contrary to the EX
++    // stage, the result of a load is available here, and a PC+4 result (JAL/
++    // JALR) must be distinguished from an ALU result.
++    data_mem->data_out >> mem_wr_src->get(RegWrSrc::MEMREAD);
++    exmem_reg->alures_out >> mem_wr_src->get(RegWrSrc::ALURES);
++    exmem_reg->pc4_out >> mem_wr_src->get(RegWrSrc::PC4);
++    exmem_reg->reg_wr_src_ctrl_out >> mem_wr_src->select;
+ 
+     //--------------------------------------------------------------------------
+     // ALU operand multiplexers
+@@ -265,21 +317,28 @@ public:
+ 
+     exmem_reg->valid_out >> memwb_reg->valid_in;
+ 
+-    //--------------- TODO: implement earlier branch resolving ----------
++    //-----------------------------------------------------------------------
+     // Forwarding unit
+-    // Hint: use/add/remove ports in forwarding unit
++    // EX stage forwarding
+     idex_reg->rd_reg1_idx_out >> funit->id_reg1_idx;
+     idex_reg->rd_reg2_idx_out >> funit->id_reg2_idx;
+ 
++    // ID stage (branch) forwarding. The register indices of the instruction in
++    // the ID stage are taken directly from the decoder.
++    decode->r1_reg_idx >> funit->id_br_reg1_idx;
++    decode->r2_reg_idx >> funit->id_br_reg2_idx;
++
++    idex_reg->wr_reg_idx_out >> funit->ex_reg_wr_idx;
++    idex_reg->reg_do_write_out >> funit->ex_reg_wr_en;
++
+     exmem_reg->wr_reg_idx_out >> funit->mem_reg_wr_idx;
+     exmem_reg->reg_do_write_out >> funit->mem_reg_wr_en;
+ 
+     memwb_reg->wr_reg_idx_out >> funit->wb_reg_wr_idx;
+     memwb_reg->reg_do_write_out >> funit->wb_reg_wr_en;
+ 
+-    //--------------- TODO: implement earlier branch resolving ----------
++    //-----------------------------------------------------------------------
+     // Hazard detection unit
+-    // Hint: use/add/remove ports in hazard detection unit
+     decode->r1_reg_idx >> hzunit->id_reg1_idx;
+     decode->r2_reg_idx >> hzunit->id_reg2_idx;
+ 
+@@ -333,13 +392,16 @@ public:
+ 
+   // Multiplexers
+   SUBCOMPONENT(reg_wr_src, TYPE(EnumMultiplexer<RegWrSrc, XLEN>));
++  // Writeback value of the instruction in the MEM stage, used for forwarding
++  // into the ID stage
++  SUBCOMPONENT(mem_wr_src, TYPE(EnumMultiplexer<RegWrSrc, XLEN>));
+   SUBCOMPONENT(pc_src, TYPE(EnumMultiplexer<PcSrc, XLEN>));
+   SUBCOMPONENT(alu_op1_src, TYPE(EnumMultiplexer<AluSrc1, XLEN>));
+   SUBCOMPONENT(alu_op2_src, TYPE(EnumMultiplexer<AluSrc2, XLEN>));
+   SUBCOMPONENT(reg1_fw_src, TYPE(EnumMultiplexer<ForwardingSrc, XLEN>));
+   SUBCOMPONENT(reg2_fw_src, TYPE(EnumMultiplexer<ForwardingSrc, XLEN>));
+-  SUBCOMPONENT(reg1_br_fw_src, TYPE(EnumMultiplexer<ForwardingSrc, XLEN>));
+-  SUBCOMPONENT(reg2_br_fw_src, TYPE(EnumMultiplexer<ForwardingSrc, XLEN>));
++  SUBCOMPONENT(reg1_br_fw_src, TYPE(EnumMultiplexer<ForwardingEBSrc, XLEN>));
++  SUBCOMPONENT(reg2_br_fw_src, TYPE(EnumMultiplexer<ForwardingEBSrc, XLEN>));
+   SUBCOMPONENT(pc_inc, TYPE(EnumMultiplexer<PcInc, XLEN>));
+ 
+   // Memories
+@@ -355,6 +417,8 @@ public:
+   SUBCOMPONENT(br_and, TYPE(And<1, 2>));
+   // True if branch taken or jump instruction
+   SUBCOMPONENT(controlflow_or, TYPE(Or<1, 2>));
++  // True if the ID stage branch/jump may redirect the PC
++  SUBCOMPONENT(pc_ctrl_and, TYPE(And<1, 2>));
+   // True if controlflow action or performing syscall finishing
+   SUBCOMPONENT(efsc_or, TYPE(Or<1, 2>));
+   // True if performing syscall finishing or stalling due to load-use hazard
+diff --git a/src/processors/RISC-V/rv5s_eb/rv5s_eb_forwardingunit.h b/src/processors/RISC-V/rv5s_eb/rv5s_eb_forwardingunit.h
+index 967a237..d62b8e5 100644
+--- a/src/processors/RISC-V/rv5s_eb/rv5s_eb_forwardingunit.h
++++ b/src/processors/RISC-V/rv5s_eb/rv5s_eb_forwardingunit.h
+@@ -4,6 +4,18 @@
+ 
+ #include "VSRTL/core/vsrtl_component.h"
+ 
++namespace Ripes {
++/**
++ * @brief The ForwardingEBSrc enum
++ * Sources which may be forwarded to the operands of the ID stage branch unit.
++ * In addition to the sources used for EX stage forwarding, the result of the
++ * instruction which is currently in the EX stage is forwarded directly into the
++ * ID stage. Hereby, a branch instruction which directly follows an ALU
++ * instruction (or AUIPC) does not have to be stalled.
++ */
++Enum(ForwardingEBSrc, IdStage, ExStage, MemStage, WbStage);
++} // namespace Ripes
++
+ namespace vsrtl {
+ namespace core {
+ using namespace Ripes;
+@@ -12,6 +24,7 @@ class ForwardingEBUnit : public Component {
+ public:
+   ForwardingEBUnit(const std::string &name, SimComponent *parent)
+       : Component(name, parent) {
++    // Forwarding control for the operands of the ALU (EX stage)
+     alu_reg1_forwarding_ctrl << [=] {
+       const auto idx = id_reg1_idx.uValue();
+       if (idx == 0) {
+@@ -38,9 +51,14 @@ public:
+       }
+     };
+ 
+-    //--------------- TODO: implement earlier branch resolving ----------
+-    // Hint: forwarding logic like above
+-    // you can add/remove ports
++    // Forwarding control for the operands of the branch unit (ID stage)
++    br_reg1_forwarding_ctrl << [=] {
++      return idForwardingSrc(id_br_reg1_idx.uValue());
++    };
++
++    br_reg2_forwarding_ctrl << [=] {
++      return idForwardingSrc(id_br_reg2_idx.uValue());
++    };
+   }
+ 
+   INPUTPORT(id_reg1_idx, c_RVRegsBits);
+@@ -49,6 +67,9 @@ public:
+   INPUTPORT(id_br_reg1_idx, c_RVRegsBits);
+   INPUTPORT(id_br_reg2_idx, c_RVRegsBits);
+ 
++  INPUTPORT(ex_reg_wr_idx, c_RVRegsBits);
++  INPUTPORT(ex_reg_wr_en, 1);
++
+   INPUTPORT(mem_reg_wr_idx, c_RVRegsBits);
+   INPUTPORT(mem_reg_wr_en, 1);
+ 
+@@ -57,8 +78,28 @@ public:
+ 
+   OUTPUTPORT_ENUM(alu_reg1_forwarding_ctrl, ForwardingSrc);
+   OUTPUTPORT_ENUM(alu_reg2_forwarding_ctrl, ForwardingSrc);
+-  OUTPUTPORT_ENUM(br_reg1_forwarding_ctrl, ForwardingSrc);
+-  OUTPUTPORT_ENUM(br_reg2_forwarding_ctrl, ForwardingSrc);
++  OUTPUTPORT_ENUM(br_reg1_forwarding_ctrl, ForwardingEBSrc);
++  OUTPUTPORT_ENUM(br_reg2_forwarding_ctrl, ForwardingEBSrc);
++
++private:
++  /**
++   * @brief idForwardingSrc
++   * Returns the source from which register 'idx', as read by the instruction in
++   * the ID stage, shall be forwarded. The producer which is closest to the ID
++   * stage takes precedence; note that a load in the EX stage is handled by the
++   * hazard unit, as its result is not yet available.
++   */
++  ForwardingEBSrc idForwardingSrc(unsigned idx) const {
++    if (idx == 0)
++      return ForwardingEBSrc::IdStage;
++    if (idx == ex_reg_wr_idx.uValue() && ex_reg_wr_en.uValue())
++      return ForwardingEBSrc::ExStage;
++    if (idx == mem_reg_wr_idx.uValue() && mem_reg_wr_en.uValue())
++      return ForwardingEBSrc::MemStage;
++    if (idx == wb_reg_wr_idx.uValue() && wb_reg_wr_en.uValue())
++      return ForwardingEBSrc::WbStage;
++    return ForwardingEBSrc::IdStage;
++  }
+ };
+ } // namespace core
+ } // namespace vsrtl
+diff --git a/src/processors/RISC-V/rv5s_eb/rv5s_eb_hazardunit.h b/src/processors/RISC-V/rv5s_eb/rv5s_eb_hazardunit.h
+index 662450d..8e0c11b 100644
+--- a/src/processors/RISC-V/rv5s_eb/rv5s_eb_hazardunit.h
++++ b/src/processors/RISC-V/rv5s_eb/rv5s_eb_hazardunit.h
+@@ -8,11 +8,21 @@ namespace vsrtl {
+ namespace core {
+ using namespace Ripes;
+ 
+-//--------------- TODO: implement earlier branch resolving ----------
+-// Hint: the existing ports of hzunit now is not enough for detecting hazard. So
+-// you need to find out what else you need and add input ports in hzunit.
+-// you are free to modify the lambda expr here
+-
++/**
++ * @brief The HazardEBUnit class
++ * Hazard detection for the processor with early branch resolving.
++ *
++ * Since branches are resolved in the ID stage and all of the register values
++ * which are still in flight in the EX/MEM/WB stages are forwarded into the ID
++ * stage (see ForwardingEBUnit), the only data hazard which requires a stall is
++ * the load-use hazard: the result of a load in the EX stage is not available
++ * until the end of its MEM stage and therefore cannot be forwarded.
++ *
++ * Note that the front-end enable signal (hazardFEEnable) is also used to
++ * qualify the branch/jump decision of the ID stage: while the front-end is held
++ * back, the operands of a branch instruction may still be in flight, and the
++ * branch must not be allowed to redirect the PC.
++ */
+ class HazardEBUnit : public Component {
+ public:
+   HazardEBUnit(const std::string &name, SimComponent *parent)
+@@ -67,11 +77,14 @@ private:
+ 
+   bool hasLoadUseHazard() const {
+     const unsigned exidx = ex_reg_wr_idx.uValue();
+-    const unsigned idx1 = id_reg1_idx.uValue();
+-    const unsigned idx2 = id_reg2_idx.uValue();
+     const bool mrd = ex_do_mem_read_en.uValue();
++    if (!mrd || exidx == 0) {
++      return false;
++    }
+ 
+-    return (exidx == idx1 || exidx == idx2) && mrd;
++    const unsigned idx1 = id_reg1_idx.uValue();
++    const unsigned idx2 = id_reg2_idx.uValue();
++    return exidx == idx1 || exidx == idx2;
+   }
+ 
+   bool hasMemWait() const {
+diff --git a/src/processors/RISC-V/rv5s_hz/rv5s_hz.h b/src/processors/RISC-V/rv5s_hz/rv5s_hz.h
+index 935b224..2412f19 100644
+--- a/src/processors/RISC-V/rv5s_hz/rv5s_hz.h
++++ b/src/processors/RISC-V/rv5s_hz/rv5s_hz.h
+@@ -134,12 +134,27 @@ public:
+     branch_addr_op2_src->out >> branch->offset_value;
+ 
+     // ---- TODO: modify PC4 source when using branch prediction
+-    // Hint: After you implement branch prediction, the PC4 source of pc_src_id
+-    // should be changed. Think about why and how to change the PC4 source.
+-    pc_4->out >> pc_src_id->get(PcSrcBranch::PC4);
++    // While a branch is in the ID stage, the PC has already been advanced
++    // according to the *prediction* of that branch. If the prediction has to be
++    // corrected (e.g. a branch predicted taken that turns out to be not taken),
++    // the correct next PC is the one following the branch instruction, i.e.
++    // ifid_reg->pc4_out. Note that pc_4 (pc_reg + 4) cannot be used here since
++    // pc_reg already points into the predicted (wrong) path.
++    ifid_reg->pc4_out >> pc_src_id->get(PcSrcBranch::PC4);
+     branch->target_address >> pc_src_id->get(PcSrcBranch::BRANCH);
+     branch->branch_actual_select >> pc_src_id->select;
+ 
++    // Validation/correction of the prediction of the instruction which is now in
++    // the ID stage. The PC which the prediction module selected for that
++    // instruction is, by construction, the PC of the instruction currently in
++    // the IF stage (the front-end is frozen whenever the ID stage is).
++    pc_reg->out >> branch->if_pc;
++    ifid_reg->pc4_out >> branch->id_pc4;
++
++    // Front-end enable: while the pipeline is held back, the register operands
++    // of the branch are stale and no correction may be performed.
++    hzunit->hazardFEEnable >> branch->fe_enable;
++
+     // Update results in BTB and BP
+     ifid_reg->instr_out >> branch->instr;
+     ifid_reg->pc_out >> branch_predictor->branch_address_update;
+diff --git a/src/processors/RISC-V/rv5s_hz/rv_branch_id.h b/src/processors/RISC-V/rv5s_hz/rv_branch_id.h
+index 209e198..bccd0e1 100644
+--- a/src/processors/RISC-V/rv5s_hz/rv_branch_id.h
++++ b/src/processors/RISC-V/rv5s_hz/rv_branch_id.h
+@@ -31,14 +31,17 @@ public:
+         };
+ 
+         branch_final_select << [=] {
+-            // ------------------ TODO: implement selection of the final source of pc -------------------
+-            return PcSrcFinal::ACTUAL;
++            // The PC is recovered by the branch module (ID stage) whenever the
++            // prediction of the branch currently in the ID stage was wrong,
++            // otherwise the prediction (IF stage) is left in charge.
++            if (wrongPredictPc())
++                return PcSrcFinal::ACTUAL;
++            else
++                return PcSrcFinal::PREDICT;
+         };
+ 
+         should_update << [=] {
+-            const unsigned l7 = instr.uValue() & 0b1111111;
+-            // JAL, JALR or other branch instructions
+-            return l7 == 0b1101111 || l7 == 0b1100111 || l7 == 0b1100011;
++            return isControlFlow();
+         };
+     }
+ 
+@@ -51,6 +54,18 @@ public:
+     INPUTPORT(offset_value, XLEN); // offset_value: the offset to generated the branch target address.
+     INPUTPORT(instr, c_RVInstrWidth); // instr: the instruction.
+ 
++    // PC of the instruction which is currently in the IF stage. Since the PC
++    // was updated according to the prediction of the instruction which is now
++    // in the ID stage, this is exactly the PC that the prediction module
++    // selected for the instruction in the ID stage.
++    INPUTPORT(if_pc, XLEN);
++    // PC+4 (or PC+2) of the instruction which is in the ID stage.
++    INPUTPORT(id_pc4, XLEN);
++
++    // Front-end enable of the hazard unit. While the front-end is held back,
++    // the operands of the branch are stale and no correction may take place.
++    INPUTPORT(fe_enable, 1);
++
+     OUTPUTPORT(should_update, 1); // should_update: whether we should update predictor or BTB.
+     OUTPUTPORT(taken, 1); // taken: the actual result of the branch instruction (0: not taken. 1: taken).
+     OUTPUTPORT(target_address, XLEN); // target_address: the actual target address of the branch instruction.
+@@ -59,31 +74,86 @@ public:
+     OUTPUTPORT_ENUM(branch_final_select, PcSrcFinal); // branch_final: the selection of the source of pc (pc in IF stage or pc in ID stage).
+ 
+ private:
++    /**
++     * @brief isControlFlow
++     * True if the instruction in the ID stage is a JAL, JALR or a conditional
++     * branch, i.e. an instruction which is predicted by the prediction modules.
++     * Note: this is intentionally evaluated directly from 'instr' instead of
++     * reading the should_update output port; within a cycle, VSRTL propagates a
++     * component's output ports in lexicographical order of their names, so
++     * 'wrong_predict_pc'/'branch_final_select' may be propagated before
++     * 'should_update' has been updated.
++     */
++    bool isControlFlow() const {
++        const unsigned l7 = instr.uValue() & 0b1111111;
++        switch (l7) {
++        case 0b1101111: // JAL
++        case 0b1100111: // JALR
++        case 0b1100011: // conditional branches
++            return true;
++        default:
++            return false;
++        }
++    }
++
+     bool branchTaken() {
+         if (do_jump_in.uValue()) {
+             return true;
+         }
+-        switch(comp_op.uValue()){
+-            case CompOp::NOP: return false;
+-            case CompOp::EQ: return op1.uValue() == op2.uValue() && do_branch_in.uValue();
+-            case CompOp::NE: return op1.uValue() != op2.uValue() && do_branch_in.uValue();
+-            case CompOp::LT: return op1.sValue() < op2.sValue() && do_branch_in.uValue();
+-            case CompOp::LTU: return op1.uValue() < op2.uValue() && do_branch_in.uValue();
+-            case CompOp::GE: return op1.sValue() >= op2.sValue() && do_branch_in.uValue();
+-            case CompOp::GEU: return op1.uValue() >= op2.uValue() && do_branch_in.uValue();
+-            default: assert("Comparator: Unknown comparison operator"); return false;
++        switch (comp_op.uValue()) {
++        case CompOp::NOP: return false;
++        case CompOp::EQ: return op1.uValue() == op2.uValue() && do_branch_in.uValue();
++        case CompOp::NE: return op1.uValue() != op2.uValue() && do_branch_in.uValue();
++        case CompOp::LT: return op1.sValue() < op2.sValue() && do_branch_in.uValue();
++        case CompOp::LTU: return op1.uValue() < op2.uValue() && do_branch_in.uValue();
++        case CompOp::GE: return op1.sValue() >= op2.sValue() && do_branch_in.uValue();
++        case CompOp::GEU: return op1.uValue() >= op2.uValue() && do_branch_in.uValue();
++        default: assert("Comparator: Unknown comparison operator"); return false;
+         }
+         return false;
+     }
+ 
++    /**
++     * @brief actualNextPc
++     * The PC which must follow the control flow instruction in the ID stage.
++     */
++    VSRTL_VT_U actualNextPc() {
++        return branchTaken() ? computeTargetAddress() : id_pc4.uValue();
++    }
++
+     bool wrongPredictPc() {
+-        // ------------------ TODO: decide whether the predict result is wrong -------------------
+-        // Hint: You may need to add some input ports to decide whether the prediction is wrong.
+-        return branchTaken();
++        // The front-end is held back (RAW hazard, memory or ALU stall, ecall
++        // drain): the register operands of the branch are not valid yet, so
++        // neither the comparison nor the PC correction may be trusted. The
++        // branch stays in the ID stage and is re-evaluated once the pipeline
++        // advances again.
++        // Note that this also implies that the relation "if_pc == predicted
++        // next PC of the ID instruction" holds, as the IF stage is frozen
++        // whenever the ID stage is.
++        if (!fe_enable.uValue()) {
++            return false;
++        }
++
++        // Only branch/jump instructions are predicted by the prediction modules.
++        if (!isControlFlow()) {
++            return false;
++        }
++
++        // The prediction was wrong if the PC which the prediction module
++        // selected (and which is now the PC of the IF stage) differs from the
++        // PC which the branch module computes. Comparing the two PCs
++        // simultaneously covers a wrong direction as well as a wrong target.
++        return if_pc.uValue() != actualNextPc();
+     }
+ 
+     VSRTL_VT_U computeTargetAddress() {
+-        return pc_value.uValue() + offset_value.uValue();
++        // Note: the addition is performed on 64 bit values; the result must be
++        // truncated to XLEN bits, otherwise a carry out of bit 31 (32 bit
++        // addresses) would yield a target address which never compares equal to
++        // the (XLEN wide) PC.
++        static constexpr VSRTL_VT_U mask =
++            (XLEN >= 64) ? ~VSRTL_VT_U(0) : ((VSRTL_VT_U(1) << XLEN) - 1);
++        return (pc_value.uValue() + offset_value.uValue()) & mask;
+     }
+ };
+ 
+diff --git a/src/processors/RISC-V/rv5s_hz/rv_branch_predictor.h b/src/processors/RISC-V/rv5s_hz/rv_branch_predictor.h
+index 6ea3acf..9c53ff4 100644
+--- a/src/processors/RISC-V/rv5s_hz/rv_branch_predictor.h
++++ b/src/processors/RISC-V/rv5s_hz/rv_branch_predictor.h
+@@ -1,5 +1,7 @@
+ #pragma once
+ 
++#include <array>
++
+ #include "VSRTL/core/vsrtl_component.h"
+ #include "VSRTL/core/vsrtl_wire.h"
+ #include "rv_endpoint.h"
+@@ -13,6 +15,24 @@ using namespace Ripes;
+ template <unsigned XLEN>
+ class BranchPredictor : public Component {
+ public:
++    /**
++     * @brief The BranchPredictor class
++     * Direction predictor. A branch history table (BHT) of 2-bit saturating
++     * counters is maintained, indexed by PC[9:2] (i.e. 256 entries covering a
++     * 1 KiB code window).
++     *
++     * Counter encoding:
++     *   00 strongly not taken, 01 weakly not taken,
++     *   10 weakly taken,       11 strongly taken.
++     * A branch is predicted taken whenever its counter is >= 10.
++     *
++     * Note that the table is indexed by the low PC bits, i.e. two branches
++     * whose addresses are congruent modulo 1024 share the same counter and
++     * therefore influence each other's prediction (see the attack demo).
++     */
++    static constexpr unsigned c_bhtEntries = 256;
++    static constexpr unsigned c_counterMax = 3; // 2-bit counters
++
+     BranchPredictor(std::string name, SimComponent* parent) : Component(name, parent) {
+         update_wire->setSensitiveTo(branch_address_update);
+         update_wire->setSensitiveTo(branch_result_update);
+@@ -32,8 +52,10 @@ public:
+             }
+         };
+ 
+-        // --------------------------- TODO: initialize the branch history table here if you need to ---------------------------
+-
++        // Initialize the branch history table: every branch starts out in the
++        // "strongly not taken" state, which also matches the cold-start
++        // prediction of "PC4".
++        reset();
+ 
+         update_wire->out << [=] {
+             // Not branch instructions.
+@@ -43,7 +65,16 @@ public:
+             if (last_address_update->out.uValue() == branch_address_update.uValue())
+                 return 1;
+ 
+-            // --------------------------- TODO: update branch history table here ---------------------------
++            // Update the 2-bit saturating counter of the branch which is
++            // currently in the ID stage.
++            unsigned& counter = m_bht[bhtIndex(branch_address_update.uValue())];
++            if (branch_result_update.uValue()) {
++                if (counter < c_counterMax)
++                    counter++;
++            } else {
++                if (counter > 0)
++                    counter--;
++            }
+             return 1;
+         };
+ 
+@@ -67,28 +98,33 @@ public:
+     OUTPUTPORT_ENUM(branch_predict, PcSrcBranch); // branch_predict: the selection of the source of pc in IF stage.
+ 
+     void reset() {
+-        // --------------------------- TODO: reset the branch history table here---------------------------
+-        // This function is called when click the 'reset' button in Ripes. You may need to do things such as clearing
+-        // the tables.
+-        // If you do not need to reset the table, you can leave this function empty.
++        // Clear the branch history table (back to "strongly not taken").
++        m_bht.fill(0);
+         return;
+     }
+ 
+ private:
++    /**
++     * @brief bhtIndex
++     * Index of the branch history table entry of the branch instruction located
++     * at address 'pc'. Bits [1:0] are dropped as instructions are at least
++     * 2-byte aligned.
++     */
++    static unsigned bhtIndex(VSRTL_VT_U pc) {
++        return static_cast<unsigned>((pc >> 2) & (c_bhtEntries - 1));
++    }
++
+     bool branchPredict() {
+         if (is_branch.uValue() == 0) {
+             return 0;
+         }
+ 
+-        // --------------------------- TODO: implement branch predict policy ---------------------------
+-        return 1;
++        // Predict taken if the counter is in one of the two "taken" states.
++        return m_bht[bhtIndex(branch_address.uValue())] >= 2;
+     }
+ 
+-
+-    // --------------------------- TODO: define your branch history table here ---------------------------
+-    // Hint: You may need to add some input ports to get the data used to update the branch history.
+-
+-
++    // Branch history table: 2-bit saturating counters indexed by PC[9:2].
++    std::array<unsigned, c_bhtEntries> m_bht{};
+ };
+ 
+ }  // namespace core
+diff --git a/src/processors/RISC-V/rv5s_hz/rv_branch_target_buffer.h b/src/processors/RISC-V/rv5s_hz/rv_branch_target_buffer.h
+index 152757a..1896709 100644
+--- a/src/processors/RISC-V/rv5s_hz/rv_branch_target_buffer.h
++++ b/src/processors/RISC-V/rv5s_hz/rv_branch_target_buffer.h
+@@ -1,5 +1,7 @@
+ #pragma once
+ 
++#include <map>
++
+ #include "VSRTL/core/vsrtl_component.h"
+ #include "VSRTL/core/vsrtl_wire.h"
+ #include "VSRTL/core/vsrtl_register.h"
+@@ -13,6 +15,13 @@ using namespace Ripes;
+ template <unsigned XLEN>
+ class BranchTargetBuffer : public Component {
+ public:
++    /**
++     * @brief The BranchTargetBuffer class
++     * Caches the target address of branch/jump instructions, keyed by the
++     * address of the branch instruction itself (fully associative, the size is
++     * not constrained for this lab). The BTB is consulted in the IF stage, in
++     * parallel with the direction predictor.
++     */
+     BranchTargetBuffer(std::string name, SimComponent* parent) : Component(name, parent) {
+         update_wire->setSensitiveTo(branch_address_update);
+         update_wire->setSensitiveTo(should_update);
+@@ -21,12 +30,17 @@ public:
+         branch_address_update >> last_address_update->in;
+ 
+         target_address << [=] {
+-            // --------------------------- TODO: implement BTB policy ---------------------------
+-            return branch_address.uValue() + 4;
++            const auto it = m_btb.find(branch_address.uValue());
++            if (it == m_btb.end()) {
++                // No entry: the branch is predicted not taken, in which case
++                // the predicted next PC is PC+4.
++                return branch_address.uValue() + 4;
++            }
++            return it->second;
+         };
+ 
+-        // --------------------------- TODO: initialize the BTB here if you need to ---------------------------
+-
++        // Initialize the BTB with an empty set of entries.
++        reset();
+ 
+         update_wire->out << [=] {
+             // Not branch instructions.
+@@ -36,7 +50,8 @@ public:
+             if (last_address_update->out.uValue() == branch_address_update.uValue())
+                 return 1;
+ 
+-            // --------------------------- TODO: update BTB here ---------------------------
++            // Record/update the target address of the branch in the ID stage.
++            m_btb[branch_address_update.uValue()] = target_address_update.uValue();
+             return 1;
+         };
+ 
+@@ -59,17 +74,13 @@ public:
+     OUTPUTPORT(target_address, XLEN);
+ 
+     void reset() {
+-        // --------------------------- TODO: reset the branch target buffer here---------------------------
+-        // This function is called when click the 'reset' button in Ripes. You may need to do things such as clearing
+-        // the tables.
+-        // If you do not need to reset the table, you can leave this function empty.
++        // Clear the branch target buffer.
++        m_btb.clear();
+         return;
+     }
+ private:
+-
+-    // --------------------------- TODO: put your BTB data structure here ---------------------------
+-    // Hint: For example: use a map<branch address, target address>
+-    // Hint: You may need to add some input ports to get the data used to update the branch history.
++    // Branch target buffer: branch instruction address -> target address.
++    std::map<VSRTL_VT_U, VSRTL_VT_U> m_btb;
+ };
+ 
+ }  // namespace core
+diff --git a/src/processors/layouts.qrc b/src/processors/layouts.qrc
+index 3c3636d..f1d9480 100644
+--- a/src/processors/layouts.qrc
++++ b/src/processors/layouts.qrc
+@@ -10,6 +10,8 @@
+         <file>RISC-V/rv5s_no_hz/rv5s_no_hz_extended_layout.json</file>
+         <file>RISC-V/rv5s_no_fw/rv5s_no_fw_standard_layout.json</file>
+         <file>RISC-V/rv5s_no_fw/rv5s_no_fw_extended_layout.json</file>
++        <file>RISC-V/rv5s_eb/rv5s_eb_standard_layout.json</file>
++        <file>RISC-V/rv5s_hz/rv5s_hz_standard_layout.json</file>
+         <file>RISC-V/rv6s_dual/rv6s_dual_extended_layout.json</file>
+     </qresource>
+ </RCC>
