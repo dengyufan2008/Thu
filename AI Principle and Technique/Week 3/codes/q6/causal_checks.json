@@ -1,0 +1,220 @@
+{
+  "part": "causal",
+  "quick": false,
+  "passed": true,
+  "device": "cpu",
+  "dtype": "float32",
+  "batch": 1,
+  "key_dim": 32,
+  "value_dim": 32,
+  "threads": 1,
+  "grad_enabled": false,
+  "data_note": "Q, K, V depend only on sequence length and are shared with benchmark.py",
+  "summary_note": "Zero-based query indices; only the first four output components are shown",
+  "rows": [
+    {
+      "length": 256,
+      "data_seed": 369,
+      "causal": {
+        "output_shape": [
+          1,
+          256,
+          32
+        ],
+        "max_abs_error": 5.364418029785156e-07,
+        "query_output_summary": [
+          {
+            "query_index": 0,
+            "first_four_values": [
+              -1.8449265956878662,
+              -0.2647385597229004,
+              -0.3779972791671753,
+              -0.9576008915901184
+            ],
+            "l2_norm": 5.11281156539917
+          },
+          {
+            "query_index": 128,
+            "first_four_values": [
+              0.11708340048789978,
+              -0.06777164340019226,
+              0.17636673152446747,
+              0.009290850721299648
+            ],
+            "l2_norm": 0.6370155215263367
+          },
+          {
+            "query_index": 255,
+            "first_four_values": [
+              -0.12021120637655258,
+              0.09191010892391205,
+              -0.16285672783851624,
+              0.020622657611966133
+            ],
+            "l2_norm": 0.6220622658729553
+          }
+        ],
+        "future_perturbation": {
+          "changed_key_start": 128,
+          "unchanged_query_end_exclusive": 128,
+          "key_delta": 10,
+          "value_delta": -10,
+          "earlier_output_max_abs_change": 0.0
+        }
+      }
+    },
+    {
+      "length": 512,
+      "data_seed": 625,
+      "causal": {
+        "output_shape": [
+          1,
+          512,
+          32
+        ],
+        "max_abs_error": 4.76837158203125e-07,
+        "query_output_summary": [
+          {
+            "query_index": 0,
+            "first_four_values": [
+              -1.5639898777008057,
+              0.6934400200843811,
+              0.06347553431987762,
+              1.1642132997512817
+            ],
+            "l2_norm": 6.068741798400879
+          },
+          {
+            "query_index": 256,
+            "first_four_values": [
+              -0.062233757227659225,
+              -0.034274667501449585,
+              -0.08786875754594803,
+              0.011725451797246933
+            ],
+            "l2_norm": 0.6224945187568665
+          },
+          {
+            "query_index": 511,
+            "first_four_values": [
+              0.038958705961704254,
+              -0.04982951655983925,
+              0.009779933840036392,
+              -0.02070085145533085
+            ],
+            "l2_norm": 0.35704514384269714
+          }
+        ],
+        "future_perturbation": {
+          "changed_key_start": 256,
+          "unchanged_query_end_exclusive": 256,
+          "key_delta": 10,
+          "value_delta": -10,
+          "earlier_output_max_abs_change": 0.0
+        }
+      }
+    },
+    {
+      "length": 1024,
+      "data_seed": 1137,
+      "causal": {
+        "output_shape": [
+          1,
+          1024,
+          32
+        ],
+        "max_abs_error": 4.172325134277344e-07,
+        "query_output_summary": [
+          {
+            "query_index": 0,
+            "first_four_values": [
+              -0.7333059310913086,
+              -0.3219175636768341,
+              -1.553870677947998,
+              1.2688860893249512
+            ],
+            "l2_norm": 6.301568031311035
+          },
+          {
+            "query_index": 512,
+            "first_four_values": [
+              0.016736077144742012,
+              0.035159580409526825,
+              0.04614442586898804,
+              0.19886693358421326
+            ],
+            "l2_norm": 0.43369048833847046
+          },
+          {
+            "query_index": 1023,
+            "first_four_values": [
+              0.03812050819396973,
+              -0.07661504298448563,
+              0.032734066247940063,
+              0.03166862577199936
+            ],
+            "l2_norm": 0.28053879737854004
+          }
+        ],
+        "future_perturbation": {
+          "changed_key_start": 512,
+          "unchanged_query_end_exclusive": 512,
+          "key_delta": 10,
+          "value_delta": -10,
+          "earlier_output_max_abs_change": 0.0
+        }
+      }
+    },
+    {
+      "length": 2048,
+      "data_seed": 2161,
+      "causal": {
+        "output_shape": [
+          1,
+          2048,
+          32
+        ],
+        "max_abs_error": 4.76837158203125e-07,
+        "query_output_summary": [
+          {
+            "query_index": 0,
+            "first_four_values": [
+              -1.4511480331420898,
+              -0.7159880995750427,
+              0.2804184556007385,
+              -2.2685017585754395
+            ],
+            "l2_norm": 6.661381244659424
+          },
+          {
+            "query_index": 1024,
+            "first_four_values": [
+              0.006588607095181942,
+              -0.02412347123026848,
+              -0.017454000189900398,
+              -0.030541107058525085
+            ],
+            "l2_norm": 0.2617338001728058
+          },
+          {
+            "query_index": 2047,
+            "first_four_values": [
+              -0.00838039256632328,
+              -0.012527009472250938,
+              -0.07392612844705582,
+              0.007501463405787945
+            ],
+            "l2_norm": 0.17258477210998535
+          }
+        ],
+        "future_perturbation": {
+          "changed_key_start": 1024,
+          "unchanged_query_end_exclusive": 1024,
+          "key_delta": 10,
+          "value_delta": -10,
+          "earlier_output_max_abs_change": 0.0
+        }
+      }
+    }
+  ]
+}

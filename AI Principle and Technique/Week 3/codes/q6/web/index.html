@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Attention Lab · Q6</title>
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="page-header">
+      <div><p class="eyebrow">DEEP LEARNING / Q6</p><h1>Attention Lab<span class="title-dot">.</span></h1><p class="intro">Follow one query. See exactly what attention reads.</p></div>
+      <div class="header-note"><span class="tiny-label">LOCAL WORKSPACE</span><span>CPU · PyTorch · Demo + live code</span></div>
+    </header>
+
+    <main class="lab-layout">
+      <aside class="controls-panel" aria-label="Experiment settings">
+        <div class="panel-heading"><span class="section-number">01</span><h2>Set up your experiment</h2></div>
+        <label class="field-label" for="implementation">Implementation</label>
+        <select id="implementation"><option value="demo">Demo · Example results</option><option value="student">Student · My implementation</option></select>
+        <p class="field-note" id="implementation-note">Explore saved examples, then run your own implementation in Student mode.</p>
+
+        <div id="demo-controls" class="case-settings">
+          <label class="field-label" for="demo-preset">Saved example</label><select id="demo-preset"></select>
+          <label class="field-label" for="demo-variant">Value comparison</label><select id="demo-variant"></select>
+          <div id="demo-window-control" hidden>
+            <label class="field-label" for="demo-window">Example window size</label><select id="demo-window"></select>
+          </div>
+          <p class="field-note">Saved results work before you complete the TODOs. Use Student for live input edits.</p>
+        </div>
+        <div id="student-case-controls" hidden>
+        <label class="field-label" for="case-select">Input example</label>
+        <select id="case-select"><option value="sequence">Repeated keys · Visual example</option><option value="records">Three records · Optional debug</option><option value="random">Random visual example</option></select>
+        <p class="field-note" id="case-note">Keys repeat A, B, C, D across the sequence. Compare distant matches with a short local window.</p>
+
+        </div>
+
+        <fieldset class="mode-fieldset"><legend class="field-label">Attention mode</legend><div class="mode-options">
+          <label><input type="radio" name="mode" value="full"><span>Full</span><small>All positions</small></label>
+          <label><input type="radio" name="mode" value="causal" checked><span>Causal</span><small>Present + past</small></label>
+          <label><input type="radio" name="mode" value="window"><span>Sliding window</span><small>Recent history</small></label>
+        </div></fieldset>
+        <div id="window-control" hidden><div class="range-heading"><label class="field-label" for="window-size">Window size w</label><input id="window-number" type="number" min="1" max="32" step="1" value="4" aria-label="Window size input"></div><input id="window-size" type="range" min="1" max="32" value="4"><p class="field-note">The window includes the current position. When w ≥ T, it matches causal attention.</p></div>
+
+        <div id="records-controls" class="case-settings"><div class="field-label">Edit record values</div><div class="record-values"><label>A<input id="value-a" type="number" value="10" step="1" aria-label="Record A value"></label><label>B<input id="value-b" type="number" value="20" step="1" aria-label="Record B value"></label><label>C<input id="value-c" type="number" value="30" step="1" aria-label="Record C value"></label></div><button id="reset-values" class="text-button" type="button">Reset to 10 / 20 / 30</button><p class="field-note">Try changing C. Do earlier queries change?</p></div>
+        <div id="length-controls" class="case-settings"><div class="range-heading"><label class="field-label" for="sequence-length">Sequence length T</label><input id="length-number" type="number" min="4" max="32" step="1" value="16" aria-label="Input sequence length"></div><input id="sequence-length" type="range" min="4" max="32" value="16"></div>
+        <div id="sequence-controls" class="case-settings"><label class="field-label" for="edit-position">Edit a position's Value</label><select id="edit-position" aria-label="Position to edit"></select><input id="sequence-value" type="number" step="1" value="40" aria-label="Selected position value"><button id="reset-sequence" class="text-button" type="button">Reset sequence values</button><p class="field-note" id="value-edit-note">Select the last query, then change T04. Causal attention can read it; a short window cannot.</p></div>
+        <div id="random-controls" class="case-settings" hidden><label class="field-label" for="random-seed">Random seed</label><input id="random-seed" type="number" value="7" min="0" max="1000000" step="1"><p class="field-note">Keep the same seed to compare attention modes on identical inputs.</p></div>
+
+        <div class="control-divider"></div>
+        <button id="run-button" class="primary-button" type="button">Run code again <span aria-hidden="true">↗</span></button>
+        <label class="toggle-label"><input id="auto-refresh" type="checkbox"><span>Auto-refresh saved code</span></label>
+        <p class="field-note" id="refresh-note">Reload your saved code every 1.5 seconds in Student mode.</p>
+        <button id="grade-button" class="secondary-button" type="button">Run optional self-checks</button>
+      </aside>
+
+      <section class="workspace" aria-label="Attention results">
+        <section id="demo-panel" class="demo-panel" hidden aria-label="Saved example">
+          <p class="eyebrow">SAVED EXAMPLE</p><h2 id="demo-title"></h2>
+          <p>Choose an original or changed-Value example, then compare queries and attention modes. These saved results do not test your code.</p>
+          <div class="demo-metrics"><div><span class="tiny-label" id="demo-query-label">Selected query output</span><strong id="demo-output">—</strong></div><div><span class="tiny-label">Weight on future positions</span><strong id="demo-future-weight">—</strong></div></div>
+        </section>
+        <div class="run-status" role="status" aria-live="polite"><span id="status-dot" class="status-dot loading"></span><span id="status-text">Connecting to the local computation server…</span><span id="status-time" class="status-time"></span></div>
+        <div id="error-panel" class="error-panel" role="alert" hidden><p class="eyebrow">IMPLEMENTATION STATUS</p><h2 id="error-title">This implementation is not complete yet</h2><pre id="error-message"></pre><p>Complete student.py, then click “Run code again”. Select Demo to inspect a saved example while you complete the TODOs.</p></div>
+
+        <div id="results" hidden>
+          <section class="visual-panel">
+            <div class="section-topline"><div class="panel-heading"><span class="section-number">02</span><h2>Explore the computation</h2></div><span id="shape-summary" class="quiet-tag"></span></div>
+            <div class="stage-tabs" role="tablist" aria-label="Computation stages">
+              <button id="stage-inputs" role="tab" aria-selected="false" tabindex="-1" data-stage="inputs">01 <span>Q / K / V</span></button>
+              <button id="stage-scores" role="tab" aria-selected="false" tabindex="-1" data-stage="scores">02 <span>Scaled scores</span></button>
+              <button id="stage-mask" role="tab" aria-selected="false" tabindex="-1" data-stage="mask">03 <span>Mask</span></button>
+              <button id="stage-weights" role="tab" aria-selected="true" tabindex="0" data-stage="weights">04 <span>Softmax</span></button>
+              <button id="stage-output" role="tab" aria-selected="false" tabindex="-1" data-stage="output">05 <span>Output</span></button>
+            </div>
+            <div class="stage-explanation"><h3 id="stage-title">Attention weights</h3><p id="stage-description"></p><code id="stage-formula"></code></div>
+            <div id="matrix-view" role="tabpanel" aria-labelledby="stage-weights"></div>
+            <div id="heatmap-legend" class="heatmap-legend"><span>Weight</span><span class="color-gradient"></span><span>0 → 1</span><span class="mask-swatch"></span><span>× Masked position</span></div>
+            <p id="cell-detail" class="cell-detail" aria-live="polite">Click a row to select a query. Hover over a cell to inspect its values.</p>
+          </section>
+
+          <section class="query-panel">
+            <div class="section-topline"><div class="panel-heading"><span class="section-number">03</span><h2>What does this query read?</h2></div><label class="query-picker" for="query-select">Select query <select id="query-select"></select></label></div>
+            <div class="query-summary"><div><span class="tiny-label">Visible records</span><strong id="visible-keys"></strong></div><div><span class="tiny-label">Weight sum</span><strong id="weight-sum"></strong></div><div><span class="tiny-label">Current output</span><strong id="selected-output"></strong></div></div>
+            <div id="contribution-list" class="contribution-list"></div>
+            <p class="calculation-note" id="reconstruction-note"></p>
+          </section>
+        </div>
+
+        <section id="grade-panel" class="grade-panel" aria-live="polite" hidden><div class="section-topline"><div class="panel-heading"><span class="section-number">04</span><h2>Public self-checks</h2></div><strong id="grade-total" class="grade-total"></strong></div><p id="grade-note" class="field-note"></p><div id="grade-items"></div></section>
+        <footer class="workspace-footer"><span>This visual example uses up to 32 positions. Required experiments use T = 256–2048.</span><span>Displayed values are rounded. Tests use full precision.</span></footer>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
